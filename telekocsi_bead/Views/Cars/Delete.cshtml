@@ -1,0 +1,21 @@
+@model telekocsi_bead.Models.Car
+
+<h2>Autó törlése</h2>
+
+<p>
+    Biztosan törölni szeretnéd ezt az autót?
+</p>
+
+<ul>
+    <li>@Model.Brand @Model.Model</li>
+    <li>Rendszám: @Model.PlateNumber</li>
+</ul>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Igen, törlés</button>
+</form>
+
+<p>
+    <a asp-action="Index">Mégse</a>
+</p>

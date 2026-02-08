@@ -1,0 +1,75 @@
+﻿@model IEnumerable<telekocsi_bead.Models.Ride>
+
+@{
+    int pricePerKm = ViewBag.PricePerKm ?? 0;
+}
+
+
+@{
+    ViewData["Title"] = "Találatok";
+}
+
+<h2>Találatok</h2>
+
+<p>
+    Útvonal: <b>@ViewBag.FromName</b> → <b>@ViewBag.ToName</b>
+    @if (!string.IsNullOrEmpty(ViewBag.Date as string))
+    {
+        <span> | Dátum: <b>@ViewBag.Date</b></span>
+    }
+</p>
+
+@if (!Model.Any())
+{
+    <p>Nincs találat a megadott feltételekre (csak jövőbeli járatokat listázunk).</p>
+    <p><a asp-action="Index">Új keresés</a></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Indulás</th>
+                <th>Távolság (km)</th>
+                <th>Autó</th>
+                <th>Szabad hely</th>
+                <th>Ár</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var r in Model)
+            {
+                var foglalt = r.Reservations.Sum(x => x.Seats);
+                var szabad = r.Car.SeatsTotal - foglalt;
+
+                <tr>
+                    <td>@r.DepartureTime.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@r.DistanceKm</td>
+                    <td>@r.Car.PlateNumber</td>
+                    <td>@szabad</td>
+                    <td>@(r.DistanceKm* pricePerKm) Ft</td>
+                    <td>
+                        @if (szabad > 0)
+                        {
+                            <a class="btn btn-sm btn-primary"
+                               asp-controller="Reservations"
+                               asp-action="Create"
+                               asp-route-rideId="@r.Id">
+                                Foglalás
+                            </a>
+                        }
+                        else
+                        {
+                            <span>Nincs hely</span>
+                        }
+                    </td>
+                    
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <p><a asp-action="Index">Új keresés</a></p>
+}

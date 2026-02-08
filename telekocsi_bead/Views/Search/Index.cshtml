@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Járatkeresés";
+}
+
+<h2>Járatkeresés</h2>
+
+<div asp-validation-summary="All" style="color:red;"></div>
+
+<form asp-action="Results" method="post">
+    @Html.AntiForgeryToken()
+
+    <div>
+        <label>Indulási hely</label>
+        <select name="fromLocationId" asp-items="ViewBag.FromLocationId">
+            <option value="">-- válassz --</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Érkezési hely</label>
+        <select name="toLocationId" asp-items="ViewBag.ToLocationId">
+            <option value="">-- válassz --</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Dátum (opcionális)</label>
+        <input type="date" name="date" />
+    </div>
+
+    <button type="submit">Keresés</button>
+</form>

@@ -1,0 +1,20 @@
+@model telekocsi_bead.Models.Location
+
+<h2>Település szerkesztése</h2>
+
+<div asp-validation-summary="All" style="color:red;"></div>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>Név</label>
+        <input asp-for="Name" />
+    </div>
+
+    <button type="submit">Mentés</button>
+</form>
+
+<p>
+    <a asp-action="Index">Vissza</a>
+</p>

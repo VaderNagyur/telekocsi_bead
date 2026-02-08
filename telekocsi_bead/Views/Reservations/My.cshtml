@@ -1,0 +1,37 @@
+﻿@model IEnumerable<telekocsi_bead.Models.Reservation>
+
+<h2>Saját foglalásaim</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div style="color:green;">@TempData["Success"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p>Még nincs foglalásod.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Útvonal</th>
+                <th>Indulás</th>
+                <th>Helyek</th>
+                <th>Foglalás ideje</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Ride!.FromLocation!.Name → @r.Ride!.ToLocation!.Name</td>
+                    <td>@r.Ride!.DepartureTime.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@r.Seats</td>
+                    <td>@r.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

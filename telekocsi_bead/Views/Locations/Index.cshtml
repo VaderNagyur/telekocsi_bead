@@ -1,0 +1,28 @@
+@model IEnumerable<telekocsi_bead.Models.Location>
+
+<h2>Települések</h2>
+
+<p>
+    <a asp-action="Create">+ Új település</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Név</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var loc in Model)
+        {
+            <tr>
+                <td>@loc.Name</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@loc.Id">Szerkesztés</a> |
+                    <a asp-action="Delete" asp-route-id="@loc.Id">Törlés</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

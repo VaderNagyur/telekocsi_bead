@@ -1,0 +1,18 @@
+@model telekocsi_bead.Models.Location
+
+<h2>Település törlése</h2>
+
+<p>Biztosan törölni szeretnéd ezt a települést?</p>
+
+<ul>
+    <li>@Model.Name</li>
+</ul>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Igen, törlés</button>
+</form>
+
+<p>
+    <a asp-action="Index">Mégse</a>
+</p>

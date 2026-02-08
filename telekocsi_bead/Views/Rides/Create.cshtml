@@ -1,0 +1,38 @@
+@model telekocsi_bead.Models.Ride
+
+<h2>Új járat</h2>
+
+<div asp-validation-summary="All" style="color:red;"></div>
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label>Indulási hely</label>
+        <select asp-for="FromLocationId" asp-items="ViewBag.FromLocationId"></select>
+    </div>
+
+    <div>
+        <label>Érkezési hely</label>
+        <select asp-for="ToLocationId" asp-items="ViewBag.ToLocationId"></select>
+    </div>
+
+    <div>
+        <label>Indulás idõpontja</label>
+        <input asp-for="DepartureTime" type="datetime-local" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+    </div>
+
+    <div>
+        <label>Távolság (km)</label>
+        <input asp-for="DistanceKm" type="number" />
+    </div>
+
+    <div>
+        <label>Autó (rendszám)</label>
+        <select asp-for="CarId" asp-items="ViewBag.CarId"></select>
+        <small>Tip: rendszám alapján könnyû kiválasztani</small>
+    </div>
+
+    <button type="submit">Mentés</button>
+</form>
+
+<p><a asp-action="Index">Vissza</a></p>

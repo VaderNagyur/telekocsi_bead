@@ -1,0 +1,34 @@
+@model IEnumerable<telekocsi_bead.Models.Car>
+
+<h2>Autók</h2>
+
+<p>
+    <a asp-action="Create">+ Új autó</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Márka</th>
+            <th>Modell</th>
+            <th>Rendszám</th>
+            <th>Férõhely</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var car in Model)
+        {
+            <tr>
+                <td>@car.Brand</td>
+                <td>@car.Model</td>
+                <td>@car.PlateNumber</td>
+                <td>@car.SeatsTotal</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@car.Id">Szerkesztés</a> |
+                    <a asp-action="Delete" asp-route-id="@car.Id">Törlés</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

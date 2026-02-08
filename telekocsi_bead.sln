@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36109.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "telekocsi_bead", "telekocsi_bead\telekocsi_bead.csproj", "{37B2E8A0-B07C-4913-92C0-E250EA2A8A73}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MinimalValidationTests.cs", "MinimalValidationTests.cs\MinimalValidationTests.cs.csproj", "{16554462-CF3B-44FD-AB79-184C8B61CDC3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{37B2E8A0-B07C-4913-92C0-E250EA2A8A73}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{37B2E8A0-B07C-4913-92C0-E250EA2A8A73}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{37B2E8A0-B07C-4913-92C0-E250EA2A8A73}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{37B2E8A0-B07C-4913-92C0-E250EA2A8A73}.Release|Any CPU.Build.0 = Release|Any CPU
+		{16554462-CF3B-44FD-AB79-184C8B61CDC3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{16554462-CF3B-44FD-AB79-184C8B61CDC3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{16554462-CF3B-44FD-AB79-184C8B61CDC3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{16554462-CF3B-44FD-AB79-184C8B61CDC3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {95770FA1-2176-4F56-85BF-B78D66722C15}
+	EndGlobalSection
+EndGlobal

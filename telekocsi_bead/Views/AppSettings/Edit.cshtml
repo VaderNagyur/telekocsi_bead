@@ -1,0 +1,15 @@
+@model telekocsi_bead.Models.AppSetting
+
+<h2>Ár beállítása</h2>
+
+<form method="post">
+    <label>Ár (Ft/km)</label>
+    <input asp-for="PricePerKm" class="form-control" />
+    <br />
+    <button type="submit" class="btn btn-primary">Mentés</button>
+</form>
+
+@if (TempData["Success"] != null)
+{
+    <p style="color:green">@TempData["Success"]</p>
+}

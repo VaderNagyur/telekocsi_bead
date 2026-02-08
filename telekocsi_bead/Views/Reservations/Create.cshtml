@@ -1,0 +1,53 @@
+@model telekocsi_bead.Models.ReservationCreateVM
+
+
+<h2>Foglalás</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div style="color:red;">@TempData["Error"]</div>
+}
+@if (TempData["Success"] != null)
+{
+    <div style="color:green;">@TempData["Success"]</div>
+}
+
+<p><b>Útvonal:</b> @Model.RouteText</p>
+<p><b>Indulás:</b> @Model.DepartureTime.ToString("yyyy-MM-dd HH:mm")</p>
+<p><b>Szabad hely:</b> @Model.FreeSeats</p>
+<p><b>Ár:</b> @Model.Price Ft (@Model.PricePerKm Ft/km)</p>
+
+<div asp-validation-summary="All" style="color:red;"></div>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="RideId" />
+    <input type="hidden" asp-for="RouteText" />
+    <input type="hidden" asp-for="DepartureTime" />
+    <input type="hidden" asp-for="FreeSeats" />
+
+    <div>
+        <label>Név</label>
+        <input asp-for="Name" />
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+    </div>
+
+    <div>
+        <label>Telefon</label>
+        <input asp-for="Phone" />
+    </div>
+
+    <div>
+        <label>Helyek száma</label>
+        <input asp-for="Seats" type="number" min="1" max="@Model.FreeSeats" />
+    </div>
+
+    <button type="submit">Foglalás</button>
+</form>
+
+<p><a asp-controller="Search" asp-action="Index">Vissza a kereséshez</a></p>

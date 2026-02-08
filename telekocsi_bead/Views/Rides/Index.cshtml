@@ -1,0 +1,43 @@
+@model IEnumerable<telekocsi_bead.Models.Ride>
+
+@{
+    int pricePerKm = ViewBag.PricePerKm ?? 0;
+}
+
+<h2>Járatok</h2>
+
+<p><a asp-action="Create">+ Új járat</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Indulás</th>
+            <th>Érkezés</th>
+            <th>Idõpont</th>
+            <th>Távolság (km)</th>
+            <th>Ár</th>
+            <th>Autó (rendszám)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.FromLocation.Name</td>
+                <td>@r.ToLocation.Name</td>
+                <td>@r.DepartureTime.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@r.DistanceKm</td>
+                <td>
+                    @(r.DistanceKm * (int)ViewBag.PricePerKm) Ft
+                </td>
+                <td>@r.Car.PlateNumber</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@r.Id">Szerkesztés</a> |
+                    <a asp-action="Delete" asp-route-id="@r.Id">Törlés</a> |
+                    <a asp-action="ExportXml" asp-route-id="@r.Id">XML</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

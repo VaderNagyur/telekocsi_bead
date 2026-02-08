@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: telekocsi_db
+    environment:
+      POSTGRES_USER: telekocsi
+      POSTGRES_PASSWORD: telekocsi
+      POSTGRES_DB: telekocsi_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - telekocsi_pgdata:/var/lib/postgresql/data
+
+volumes:
+  telekocsi_pgdata:

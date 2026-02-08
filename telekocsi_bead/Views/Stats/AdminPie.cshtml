@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Foglalások kördiagram (Admin)";
+}
+
+<h2>Foglalások száma – kördiagram (Admin)</h2>
+
+<form method="get" style="margin-bottom:10px;">
+    <label>Intervallum:</label>
+    <input type="date" name="from" value="@ViewBag.From" />
+    <input type="date" name="to" value="@ViewBag.To" />
+
+    <label>Indulás:</label>
+    @Html.DropDownList("fromLocationId", (SelectList)ViewBag.FromLocationId, "— mind —")
+
+    <label>Érkezés:</label>
+    @Html.DropDownList("toLocationId", (SelectList)ViewBag.ToLocationId, "— mind —")
+
+    <button type="submit">Szûrés</button>
+</form>
+
+<canvas id="pieChart" height="140"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const labels = @Html.Raw(ViewBag.LabelsJson ?? "[]");
+    const values = @Html.Raw(ViewBag.ValuesJson ?? "[]");
+
+    new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values
+            }]
+        }
+    });
+</script>
+
+<p style="margin-top:10px; font-size:0.95em;">
+    Megjegyzés: a diagram a szûrt intervallumban az adott útvonal(ak)hoz tartozó járatokra leadott foglalások darabszámát mutatja (top 10).
+</p>

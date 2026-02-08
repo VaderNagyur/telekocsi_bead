@@ -1,0 +1,33 @@
+@model telekocsi_bead.Models.Car
+
+<h2>Új autó</h2>
+
+<div asp-validation-summary="All" style="color:red;"></div>
+
+<form asp-action="Create" method="post">
+    <div>
+        <label>Márka</label>
+        <input asp-for="Brand" />
+    </div>
+
+    <div>
+        <label>Modell</label>
+        <input asp-for="Model" />
+    </div>
+
+    <div>
+        <label>Rendszám</label>
+        <input asp-for="PlateNumber" />
+    </div>
+
+    <div>
+        <label>Férõhelyek száma</label>
+        <input asp-for="SeatsTotal" type="number" />
+    </div>
+
+    <button type="submit">Mentés</button>
+</form>
+
+<p>
+    <a asp-action="Index">Vissza</a>
+</p>
